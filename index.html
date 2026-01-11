@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.responsivevoice.org/responsivevoice.js?key=5AgyBzJj"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Hack Code Game</title>
+    <style>
+        .container {
+            position: relative;
+        }
+        .skull-animation {
+            position: absolute;
+            width: 75px; /* Ajuste o tamanho conforme necessário */
+            z-index: 10;
+            pointer-events: none; /* Garante que a imagem não bloqueie cliques */
+            animation: moveBorder 15s linear infinite;
+        }
+        @keyframes moveBorder {
+            0% { top: 0; left: 0; transform: translate(-50%, -50%); }
+            25% { top: 0; left: 100%; transform: translate(-50%, -50%); }
+            50% { top: 100%; left: 100%; transform: translate(-50%, -50%); }
+            75% { top: 100%; left: 0; transform: translate(-50%, -50%); }
+            100% { top: 0; left: 0; transform: translate(-50%, -50%); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <img src="img/SkullHack.png" alt="Skull Hack" class="skull-animation">
+        <div class="container__conteudo">
+            <div class="container__informacoes">
+                <div class="container__texto">
+                    <h1></h1>
+                    <p class="texto__paragrafo"></p>
+                    <p2 class="texto__paragrafo"></p2>
+                </div>
+                <input type="number" min="1" max="10" class="container__input">
+                <div class="chute container__botoes">
+                    <button onclick="verificarChute()" class="container__botao">Chutar</button>
+                    <button onclick="reiniciarJogo()" id="reiniciar" class="container__botao" disabled>Novo jogo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
